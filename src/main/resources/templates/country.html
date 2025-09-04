@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${country != null} ? country.name : 'Country Details'">Country Details</title>
+    <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body>
+
+<div th:if="${errorMessage}" class="error-message">
+    <p th:text="${errorMessage}"></p>
+</div>
+
+<div th:if="${country}" class="country-details">
+
+    <img th:src="${country.flagUrl}" alt="Flag" class="flag-large"/>
+
+    <p><strong>Capital:</strong> <span th:text="${country.capital}">N/A</span></p>
+    <p><strong>Region:</strong> <span th:text="${country.region}">N/A</span></p>
+    <p><strong>Population:</strong> <span th:text="${#numbers.formatInteger(country.population, 0, 'COMMA')}">0</span></p>
+
+    <p><strong>Languages:</strong>
+        <span th:text="${T(java.lang.String).join(', ', country.languages)}">N/A</span>
+    </p>
+
+    <p><strong>Currencies:</strong>
+        <span th:text="${T(java.lang.String).join(', ', country.currencies)}">N/A</span>
+    </p>
+
+    <p><strong>Neighboring Countries:</strong>
+        <span th:text="${T(java.lang.String).join(', ', country.borders)}">N/A</span>
+    </p>
+
+    <p><strong>Google Maps:</strong>
+        <a th:href="${country.mapUrl}" target="_blank">View on Google Maps</a>
+    </p>
+
+    <!-- Back Button at the bottom -->
+    <div style="text-align:center; margin-top:30px;">
+        <a href="/" class="back-btn">Back to Globetrotter</a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Globetrotter</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<h1>Globetrotter</h1>
+
+<!-- Search, Filter, Sort Form -->
+<form method="get" action="/">
+    <input type="text" name="search" placeholder="Search a country..." th:value="${search}" />
+
+    <select name="region">
+        <option value="">All Regions</option>
+        <option value="Africa" th:selected="${region == 'Africa'}">Africa</option>
+        <option value="Americas" th:selected="${region == 'Americas'}">Americas</option>
+        <option value="Asia" th:selected="${region == 'Asia'}">Asia</option>
+        <option value="Europe" th:selected="${region == 'Europe'}">Europe</option>
+        <option value="Oceania" th:selected="${region == 'Oceania'}">Oceania</option>
+        <option value="Antarctic" th:selected="${region == 'Antarctic'}">Antarctic</option>
+    </select>
+
+    <select name="sortBy">
+        <option value="">Sort By</option>
+        <option value="name" th:selected="${sortBy == 'name'}">Name</option>
+        <option value="population" th:selected="${sortBy == 'population'}">Population</option>
+    </select>
+
+    <button type="submit">Apply</button>
+</form>
+
+<!-- Error Message -->
+<div th:if="${errorMessage}" class="error-message">
+    <p th:text="${errorMessage}"></p>
+</div>
+
+<!-- Country Cards -->
+<div class="countries">
+    <div th:each="country : ${countries}" class="country-card">
+        <a th:href="@{/country(name=${country.name})}" class="card-link">
+            <img th:src="${country.flagUrl}" alt="Flag" class="flag"/>
+            <h3 th:text="${country.name}">Country Name</h3>
+            <p>Capital: <span th:text="${country.capital}">N/A</span></p>
+            <p>Region: <span th:text="${country.region}">N/A</span></p>
+            <p>Population: <span th:text="${#numbers.formatInteger(country.population, 0, 'COMMA')}">0</span></p>
+            <p>Languages: <span th:text="${T(java.lang.String).join(', ', country.languages)}">N/A</span></p>
+        </a>
+    </div>
+</div>
+
+<!-- Pagination Controls -->
+<div th:if="${totalPages > 1}" class="pagination">
+    <ul>
+        <!-- Previous Page -->
+        <li th:if="${currentPage > 1}">
+            <a th:href="@{/(search=${search}, region=${region}, sortBy=${sortBy}, page=${currentPage - 1})}">Previous</a>
+        </li>
+
+        <!-- Page Numbers -->
+        <li th:each="i : ${#numbers.sequence(1, totalPages)}">
+            <a th:href="@{/(search=${search}, region=${region}, sortBy=${sortBy}, page=${i})}"
+               th:text="${i}"
+               th:classappend="${i == currentPage} ? 'active' : ''"></a>
+        </li>
+
+        <!-- Next Page -->
+        <li th:if="${currentPage < totalPages}">
+            <a th:href="@{/(search=${search}, region=${region}, sortBy=${sortBy}, page=${currentPage + 1})}">Next</a>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>
