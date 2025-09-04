@@ -37,3 +37,42 @@ The application includes **search, filtering, sorting, and pagination** for an e
 | **Tomcat**       | Embedded web server                   |
 
 ---
+
+
+## 📂 Project Structure
+
+```
+Globetrotter/
+ ├── src/
+ │   ├── main/
+ │   │   ├── java/za/ac/mxolisi/WorldExplorerApplication/
+ │   │   │   ├── controller/   # Controllers
+ │   │   │   ├── model/        # Data models
+ │   │   └── resources/
+ │   │       ├── templates/    # Thymeleaf HTML templates
+ │   │       ├── static/css/   # Stylesheets
+ │   │       └── application.properties
+ └── pom.xml
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+1. **Clone the repository**  
+   ```bash
+   git clone https://github.com/yourusername/globetrotter.git
+   cd globetrotter
+   ```
+
+2. **Build and run the app**  
+   ```bash
+   mvn spring-boot:run
+   ```
+
+3. **Access in your browser**  
+   ```
+   http://localhost:8080
+   ```
+
+---
