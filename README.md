@@ -76,3 +76,53 @@ Globetrotter/
    ```
 
 ---
+
+## 🌐 API Used
+
+Globetrotter uses the **REST Countries API**:  
+- [https://restcountries.com/v3.1/all](https://restcountries.com/v3.1/all)
+
+---
+
+
+## 🧩 Future Improvements
+
+- Add **dark mode**
+- Add **favorite countries list**
+- Implement **user authentication**
+- Integrate **weather API** for each country
+
+---
+
+## 🤝 Contributing
+
+1. Fork the project
+2. Create a new branch:  
+   ```bash
+   git checkout -b feature/YourFeature
+   ```
+3. Commit your changes:  
+   ```bash
+   git commit -m "Added YourFeature"
+   ```
+4. Push to the branch:  
+   ```bash
+   git push origin feature/YourFeature
+   ```
+5. Create a Pull Request
+
+---
+
+## 🧑‍💻 Author
+
+**Mxolisi Masina**  
+📧 Email: andrewmasina2285@gmail.com  
+💼 LinkedIn: [Your LinkedIn Profile](#)  
+🐙 GitHub: [Mxolisi2285](https://github.com/Mxolisi2285)
+
+---
+
+## 📜 License
+
+This project is licensed under the **MIT License**.  
+You’re free to use, modify, and distribute this project.
