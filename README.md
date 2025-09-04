@@ -1,7 +1,7 @@
 # 🌍 Globetrotter
 
 Globetrotter is a **Spring Boot + Thymeleaf web application** that allows users to explore countries from around the world.  
-It fetches **live country data** (name, capital, region, population, languages, currencies, borders, and maps) using the [REST Countries API](https://restcountries.com/).  
+It fetches **live country data** (name, capital, region, population, languages, currencies, borders, and maps) using the [REST Countries API](https://restcountries.com/) and integrates **Google Maps** to help users easily view country locations.  
 The application includes **search, filtering, sorting, and pagination** for an easy user experience.
 
 ---
@@ -31,13 +31,13 @@ The application includes **search, filtering, sorting, and pagination** for an e
 | **Spring Boot**  | Backend framework                     |
 | **Thymeleaf**    | Server-side template rendering        |
 | **RESTTemplate** | API calls to REST Countries API       |
+| **Google Maps**  | Map integration for country locations |
 | **Java**         | Core programming language             |
 | **HTML/CSS**     | Frontend styling and layout           |
 | **Maven**        | Dependency management and build tool  |
 | **Tomcat**       | Embedded web server                   |
 
 ---
-
 
 ## 📂 Project Structure
 
@@ -77,13 +77,12 @@ Globetrotter/
 
 ---
 
-## 🌐 API Used
+## 🌐 APIs Used
 
-Globetrotter uses the **REST Countries API**:  
-- [https://restcountries.com/v3.1/all](https://restcountries.com/v3.1/all)
+- [REST Countries API](https://restcountries.com/v3.1/all) - Provides live data about countries  
+- [Google Maps](https://maps.google.com) - Provides map links to country locations
 
 ---
-
 
 ## 🧩 Future Improvements
 
@@ -126,3 +125,4 @@ Globetrotter uses the **REST Countries API**:
 
 This project is licensed under the **MIT License**.  
 You’re free to use, modify, and distribute this project.
+
